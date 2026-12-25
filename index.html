@@ -116,6 +116,7 @@ option{background:var(--bg);color:var(--ink)}
 .pick label,.chk{position:relative;display:grid;place-items:center;min-height:44px;cursor:pointer}
 .pick input,.chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick span,.chk span{padding:3px 14px;border:1.5px solid transparent;border-radius:50%;color:var(--sub);white-space:nowrap}
+.pick:not(:has(:checked)) span{border:1.5px dashed var(--edge)}
 .pick :checked+span,.chk :checked+span{border-color:var(--ink);color:var(--ink);font-weight:700}
 .pick :focus-visible+span,.chk :focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .hint{font-size:15px;line-height:1.65;color:var(--sub)}
@@ -11056,7 +11057,7 @@ function formHtml(id, title, open, load, nick) {
   return '<div class="person" data-id="' + id + '">' + (title ? '<h2 class="who">' + title + '</h2>' : '') +
     (load ? '<div class="load" hidden>' + row('불러오기', id + 'load', '<select id="' + id + 'load"></select><p class="hint">전에 본 사주에서 고를 수 있어요.</p>') + '</div>' : '') +
     row(nick ? '별명' : '이름', id + 'nm', '<input type="text" id="' + id + 'nm" class="nm" maxlength="12" autocomplete="off" placeholder="' + (nick || '적지 않아도 됩니다') + '">') +
-    row('성별', '', pick(id + 'sex', nick ? [['1','남',false],['0','여',false]] : [['1','남'],['0','여']])) +
+    row('성별', '', pick(id + 'sex', [['1','남',false],['0','여',false]])) + // 미리 골라 두지 않는다. 그냥 지나치면 다른 사람의 풀이가 나온다
     row('생년월일', id + 'ymd', '<input type="text" id="' + id + 'ymd" class="ymd" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="19900315">' + pick(id + 'cal', [['solar','양력'],['lunar','음력'],['leap','윤달']]) + '<p class="hint read" aria-live="polite"></p>') +
     row('태어난 곳', id + 'pl', '<div class="places"><select id="' + id + 'pl" class="pl">' + PLACES.map(function(p, i){ return p.length > 2 ? '' : '<option value="' + i + '">' + p[0] + '</option>'; }).join('') + '</select><select id="' + id + 'sub" class="sub" aria-label="태어난 시·군" hidden></select></div>') +
     row('태어난 시각', id + 'tm', '<div class="two"><span class="tmw"><input type="time" id="' + id + 'tm" class="tm"></span><label class="chk"><input type="checkbox" id="' + id + 'unk" class="unk"><span>모름</span></label></div><p class="hint now" aria-live="polite"></p>') +
@@ -11088,12 +11089,13 @@ function readDate(el) { // 적은 날짜 → 입력값 또는 { error }
 }
 function optOf(k, def) { var s = $('.' + k, page('saju')); return s ? s.value : def; }
 function readPerson(el, who) {
-  var pre = who ? who + ': ' : '', D = readDate(el);
+  var pre = who ? who + ': ' : '', D = readDate(el), sx = '[name=' + el.dataset.id + 'sex]';
+  if (!$(sx + ':checked', el)) return { error: pre + '성별을 골라 주세요.', focus: $(sx, el) };
   if (D.error) return { error: pre + D.error, focus: $('.ymd', el) };
   var unk = $('.unk', el).checked, t = $('.tm', el).value, inp = D.inp;
   if (!unk && !t) return { error: pre + "태어난 시각을 적거나 시간표에서 골라 주세요. 모르면 '모름'을 누르세요.", focus: $('.tm', el) };
   inp.hh = unk ? 0 : +t.slice(0, 2); inp.mi = unk ? 0 : +t.slice(3, 5); inp.unknown = unk;
-  inp.place = placeOf(el); inp.sex = +$('[name=' + el.dataset.id + 'sex]:checked', el).value;
+  inp.place = placeOf(el); inp.sex = +$(sx + ':checked', el).value;
   inp.jasi = optOf('jasi', 'next'); inp.corr = optOf('corr', 'place');
   return { inp: inp, r: computePillars(inp), name: $('.nm', el).value.trim(), run: !unk && el.dataset.run ? runAt(hourRuns(D.sd, inp.place, inp.corr), inp.hh * 60 + inp.mi) : null };
 }
@@ -11102,7 +11104,7 @@ function copyPerson(from, to) {
   ['.nm', '.ymd', '.tm', '.pl'].forEach(function(k){ $(k, to).value = $(k, from).value; });
   fillSub(to); $('.sub', to).value = $('.sub', from).value; to.dataset.run = from.dataset.run || '';
   $('.unk', to).checked = $('.unk', from).checked;
-  ['cal', 'sex'].forEach(function(n){ var v = $('[name=' + from.dataset.id + n + ']:checked', from).value; $('[name=' + to.dataset.id + n + '][value="' + v + '"]', to).checked = true; });
+  ['cal', 'sex'].forEach(function(n){ var v = $('[name=' + from.dataset.id + n + ']:checked', from); to.querySelectorAll('[name=' + to.dataset.id + n + ']').forEach(function(x){ x.checked = !!v && x.value === v.value; }); });
   refresh(to);
 }
 // 적은 날짜를 읽어 주고, 그날 그곳의 시간표를 그린다
@@ -11411,7 +11413,7 @@ document.addEventListener('click', function(e){
   if (a === 'toToday' || a === 'toYear') { copyPerson(state.src, $('.person', page('today'))); runToday(state.cur, a === 'toYear' ? 'year' : 'day'); }
   if (a === 'toMatch') { copyPerson(state.src, $('.person', page('match'))); go('match'); }
   if (a === 'to27') { // 적어 둔 사람이 있으면 바로, 없으면 운세 입력으로
-    var o = readPerson($('.person', page('saju'))); if (o.error) return go('today'); copyPerson($('.person', page('saju')), $('.person', page('today'))); state.src = $('.person', page('saju')); runToday(o, 'year');
+    var pf = $('.person', page('saju')), o = readPerson(pf); if (!o.error || $('.ymd', pf).value) copyPerson(pf, $('.person', page('today'))); if (o.error) return go('today'); state.src = $('.person', page('saju')); runToday(o, 'year');
   }
   if (a === 'share') { var sb = b.closest('.sh'); sb.innerHTML = '<h3>그림으로 저장하기</h3>' + pick('lt', [['0','색만'],['1','여덟 글자까지']]) + '<p class="hint">글자를 넣으면 태어난 날을 짐작할 수 있어요. 여럿에게 보낼 때는 색만 두는 편이 안전해요. 이름과 생년월일은 넣지 않아요.</p><div class="shv"><p class="hint aft">그림을 그리고 있어요.</p></div>'; drawShare(sb); }
   if (a === 'send') navigator.share({ files: [state.file] }).catch(function(){});
@@ -11470,7 +11472,6 @@ $('form', page('quiz')).innerHTML = '<h2>태어난 때와 곳</h2>' + formHtml('
 $('form', page('quiz')).addEventListener('submit', function(e){
   e.preventDefault(); $('.err', this).textContent = '';
   var el = $('.person', this), nm = $('.nm', el), sn = $('[name=seen]:checked', this); if (!nm.value.trim()) return fail(this, { error: '별명을 적어 주세요. 결과를 받는 사람이 누구 것인지 알아보는 데만 써요.', focus: nm });
-  if (!$('[name=qsex]:checked', el)) return fail(this, { error: '성별을 골라 주세요.', focus: $('[name=qsex]', el) }); // 미리 골라 두면 바꾸지 않고 지나쳐 남의 풀이가 나올 수 있다
   var o = readPerson(el); if (o.error) return fail(this, o);
   if (!sn) return fail(this, { error: '이 사이트에서 내 사주를 본 적이 있는지 골라 주세요.', focus: $('[name=seen]', this) });
   document.activeElement.blur(); state.qz = { o: o, seen: sn.value === '1' || sawBefore(o.inp), q: makeQuiz(o.inp, o.r), ans: QZ.map(function(){ return { s: [0, 0], p: -1 }; }), at: 0, code: '' }; go('quiz-1');
