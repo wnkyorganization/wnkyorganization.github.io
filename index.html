@@ -143,7 +143,7 @@ option{background:var(--bg);color:var(--ink)}
 .go2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .go2>*,.btn{display:grid;place-items:center;text-align:center;color:inherit;text-decoration:none;min-height:52px;border:1px solid var(--ink);font-weight:700;line-height:1.35;padding:4px 6px}
 .go2>:active,.btn:active{background:var(--soft)}
-.err{color:var(--w1);margin-top:12px}
+.err{color:var(--w1);margin-top:12px}.val>.err{margin:2px 0 6px;line-height:1.55}
 details{border-top:1px solid var(--line)}
 form>details{margin-top:26px}
 summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none}
@@ -354,9 +354,54 @@ dt{font-weight:700}
 .steps{font-size:15px;line-height:1.7;color:var(--sub)}.steps>b{display:none}.steps ol{list-style:decimal;padding-left:20px;margin:6px 0}
 .next{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:34px}
 .shot{display:block;width:100%;max-width:380px;height:auto;margin-top:16px;border:1px solid var(--line)}
+/* 풀이 맞히기 */
+[data-k=quiz] :is(nav,.foot:not(.rcv)),:root:not([data-k=quiz]) .rcv{display:none}
+.how{list-style:none;counter-reset:n;border-top:2px solid var(--ink)}
+.how li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;padding:11px 0;border-bottom:1px solid var(--line)}
+.how li::before{content:counter(n);font:800 20px/1.45 var(--d)}
+.gn{display:grid;place-items:center;background-color:var(--c);background-image:var(--weave);box-shadow:var(--seam)}
+.gn b{font:800 38px/1 var(--d);margin-top:-.06em}
+.ga{--c:#34322e;color:#fff}.na{--c:#efe9da;color:#1c1b18}
+.gns{display:grid;grid-template-columns:1fr 1fr}
+.gns .gn{position:relative;min-height:104px;cursor:pointer}.gns .gn b{font-size:46px}
+.gns input,.dy input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gns:has(:checked) .gn:not(:has(:checked)){opacity:.32}
+.gns .gn:has(:checked){box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 6px currentColor}
+.gns .gn:has(:focus-visible),.dy label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+fieldset{margin:0;padding:0;border:0}legend{padding:0;font:700 19px/1.45 var(--d);letter-spacing:-.02em}
+.prog{display:flex;align-items:center}.prog i{width:26px;height:20px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.prog .on{background-color:var(--ink);background-image:var(--weave);box-shadow:var(--seam)}
+.qcs{display:grid;gap:56px;margin-top:14px}
+.res .qc h2{display:grid;margin:0;padding:15px 0 17px}
+.qc>p{padding:12px 0;border-bottom:1px solid var(--line)}
+.rate{margin-top:20px}
+/* 점수: 쪽물은 여러 번 들일수록 짙어진다 */
+.dy{display:grid;grid-template-columns:repeat(5,1fr);margin-top:10px}
+.dy label{position:relative;display:grid;place-items:center;min-height:58px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);font:700 21px/1 var(--d);cursor:pointer}
+.d1{--c:#dde6ef;--t:#171717}.d2{--c:#b4c7dd;--t:#171717}.d3{--c:#86a5c8;--t:#0d1a2e}.d4{--c:#4b6c9b;--t:#fff}.d5{--c:#1f3762;--t:#fff}
+.dy .on{background-color:var(--c);background-image:var(--weave);box-shadow:var(--seam);color:var(--t)}
+.dy.sm{margin:0;height:22px}.dy.sm i{background-color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.dy.sm .on{background-color:var(--c);box-shadow:var(--seam)}
+.ends{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:14.5px;color:var(--sub)}
+.wh{margin-top:60px;padding-top:20px;border-top:2px solid var(--ink)}.wh .gns{margin-top:12px}.wh .hint{margin-top:10px}.wh .go{margin-top:20px}
+.msg{white-space:pre-line;padding:14px 16px;margin-top:14px;background:var(--soft);line-height:1.7;-webkit-user-select:all;user-select:all}
+.snd .go,.snd .btn{margin-top:12px}
+.qr{margin-top:30px}.qr h3{margin:0}.qr li{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:10px;padding:6px 0}.qr li b{text-align:right}
+.qr .part{align-items:center;padding-bottom:6px;border-bottom:1px solid var(--line)}.qr details{border-top:0}.qr details p+p{margin-top:8px}.qr details p+.lead{margin-top:18px}
+.qe>aside{margin-top:56px}
+/* 모은 결과 */
+.qt{width:100%;border-collapse:collapse;line-height:1.45;border-top:2px solid var(--ink)}
+.qt th{font-weight:400;text-align:left}.qt thead th{padding:7px 0;font-size:14.5px;line-height:1.35;vertical-align:bottom;color:var(--sub)}
+.qt tr>*+*{text-align:center;padding-left:6px}.qt tbody tr>*{border-top:1px solid var(--line);height:56px;font-variant-numeric:tabular-nums}
+.qt tbody th{overflow-wrap:anywhere;font-weight:700}.qt small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.qt tr>:last-child{text-align:right}.qt .hi{font-weight:700;color:var(--w0)}
+.ox{display:inline-flex}.ox i{display:grid;place-items:center;width:24px;height:30px;font:400 14px/1 var(--d);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);color:var(--sub)}.ox .on{background-color:#1f3762;background-image:var(--weave);box-shadow:var(--seam);color:#fff;font-weight:700}
+.sums{margin-top:26px;border-top:2px solid var(--ink)}.sums>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.sums+.hint+.go2,.sums+.go2,.hint+.go2{margin-top:22px}
+#p-table h2{margin-top:52px}#p-table .side h2:first-child{margin-top:0}
+#qadded:not(:empty){margin-top:12px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px}
 footer{margin-top:88px;padding:18px 0 calc(36px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--ink);font-size:14.5px;line-height:1.7;color:var(--sub)}
 /* 넓은 화면: 조각보를 왼쪽에 세워 두고 오른쪽에서 읽는다 */
-@media(min-width:680px){.bleed{margin-inline:0}}
+@media(min-width:680px){.bleed{margin-inline:0}.qcs{grid-template-columns:1fr 1fr;gap:40px}}
 @media(min-width:1000px){
 .wrap{max-width:1080px}
 h1{font-size:52px;margin-top:44px}
@@ -366,6 +411,9 @@ h1{font-size:52px;margin-top:44px}
 .home.split form>h2{padding-top:0}
 .split .sum{margin-top:0}.split .note+.sum,.split aside .sum{margin-top:30px}
 .narrow,#p-dream .top{max-width:760px}
+.qcs{gap:72px}.wh{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end}.wh .hint{grid-column:1;grid-row:2}.wh .go{grid-column:2;grid-row:1;margin:0;min-height:104px}.wh .err{grid-column:2;grid-row:2;margin-top:10px}
+.qe{margin-top:26px}.qe>aside{grid-column:1;grid-row:1;margin-top:0}.qe>div{grid-column:2}
+#p-table .side{grid-column:1;grid-row:1}#qt{grid-column:2}#p-table #qt h2:first-child{margin-top:0}
 .six .q{grid-column:span 1;min-height:104px}.pair{gap:72px}#p-match .go{max-width:440px}
 .after{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start}.after>.grp{margin-top:44px}.after>.saved:empty+.grp{grid-column:1/-1;max-width:760px}
 #p-dream .split>.pop{grid-column:2;grid-row:1}#p-dream .pop h2{margin-top:0}#p-dream .split>.kinds{grid-column:1/-1}
@@ -397,7 +445,14 @@ h1{font-size:52px;margin-top:44px}
     <div class="kinds"><h2>종류별 찾아보기</h2><div id="cats"></div><div class="index" id="catList"></div></div></div>
     <div class="res" hidden></div>
   </section>
-  <footer><p>적은 내용은 이 기기 안에서만 계산하고 인터넷으로 보내지 않습니다. 본 사주와 궁합은 다시 열 수 있게 이 브라우저에만 저장하며, 목록에서 언제든 지울 수 있습니다. 전통 명리와 민간 해몽을 정리한 풀이이며, 과학으로 증명된 내용은 아닙니다.</p></footer>
+  <section id="p-quiz" hidden><div class="home split"><div class="hero"><div class="gns" aria-hidden="true"><div class="gn ga"><b>가</b></div><div class="gn na"><b>나</b></div></div>
+    <ol class="how"><li>태어난 때와 곳을 넣어요. 이 기기 안에서만 계산해요.</li><li>두 풀이를 읽고 얼마나 맞는지 점수를 매긴 다음, 내 것 같은 쪽을 골라요. 세 번이에요.</li><li>마지막 화면에 나오는 결과를 링크를 준 사람에게 보내요. 생년월일은 들어가지 않아요.</li></ol>
+    <p class="hint aft">사주 풀이를 먼저 보면 어느 쪽이 내 것인지 알아보게 돼요. 이 테스트부터 해 주세요.</p></div>
+    <div class="side"><form novalidate></form><div id="qlast"></div></div></div><div class="res" hidden></div></section>
+  <section id="p-table" hidden><div class="home split"><div class="side"><h2>1. 링크 보내기</h2><div id="qinv"></div>
+    <h2>2. 받은 결과 넣기</h2><form novalidate><label class="lab" for="qpaste">받은 메시지를 통째로 붙여 넣으세요.</label><textarea id="qpaste" rows="4" placeholder="여러 사람 것을 한꺼번에 넣어도 돼요"></textarea><button class="go">표에 넣기</button><p class="err" role="alert"></p><p class="hint now" id="qadded" aria-live="polite"></p></form></div>
+    <div id="qt"></div></div><div class="res" hidden></div></section>
+  <footer><p class="foot"><a href="#quiz">어느 쪽이 내 사주인지 맞혀 보기</a></p><p class="foot rcv"><a href="#table">결과를 받는 사람은 여기로</a></p><p>적은 내용은 이 기기 안에서만 계산하고 인터넷으로 보내지 않습니다. 본 사주와 궁합은 다시 열 수 있게 이 브라우저에만 저장하며, 목록에서 언제든 지울 수 있습니다. 맞히기 결과는 별명과 점수만 남고, 직접 보내기를 누를 때만 밖으로 나갑니다. 전통 명리와 민간 해몽을 정리한 풀이이며, 과학으로 증명된 내용은 아닙니다.</p></footer>
 </main>
 <script>/*! lunar-javascript v1.7.9 */
 ;(function(root,factory){
@@ -10837,19 +10892,171 @@ function dreamHtml(list, note) {
 }
 function dreamBtn(i) { return '<button type="button" data-dream="' + i + '"><span><b>' + DREAMS[i][0] + '</b><small>' + esc(DREAMS[i][3].split('. ')[0].replace(/\.$/, '')) + '</small></span><i aria-hidden="true">›</i></button>'; }
 
+// ---------- 풀이 맞히기(지인용 블라인드 테스트) ----------
+// 내 풀이와 남의 풀이를 이름표 없이 보여 주고, 점수를 매긴 다음 내 것을 고르게 한다. 공정하게 하려고 지킨 것:
+//  1. 두 풀이는 같은 규칙의 같은 항목에서 같은 수만큼 뽑는다. 두 사람 모두에게 해당하는 문장은 양쪽에서 함께 뺀다.
+//  2. 글자, 한자, 십성 이름, 근거는 보여 주지 않는다. 자기 일간만 알아도 맞힐 수 있기 때문이다.
+//  3. 남은 실제 사람이 아니라 앞뒤 12년 안에서 무작위로 고른 생일이다. 성별, 태어난 곳, 시각을 아는지는 나와 같다.
+//  4. 세 문제의 남은 같은 사람이다. 문제마다 바꾸면 세 번 내내 결이 같은 쪽이 나라는 것이 드러난다.
+//  5. 가와 나의 자리는 문제마다 반반이다. 모두 입력값으로 정해져서 같은 입력이면 같은 문제가 나온다.
+var QZ = [['성격', ['day', 'il1', 'il2', 'mn']], ['일과 돈', ['work', 'money', 'place', 'leak']], ['사람과 연애', ['outer', 'close', 'love', 'mate']]];
+var QZ_AT = Date.UTC(2026, 0, 1); // 문제에는 때에 따라 바뀌는 문장을 쓰지 않는다. 규칙 함수에 넘길 시각만 못 박아 둔다
+function hash32(s) {
+  for (var h = 2166136261, i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return (h ^ h >>> 16) >>> 0;
+}
+function dice(seed) { // 씨앗이 같으면 같은 차례로 나오는 주사위. n을 주면 0부터 n-1까지
+  return function(n) { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * n); };
+}
+// 십성 이름과 날의 그림이 드러나는 말을 걷어 낸다
+function bare(t) { return t.replace(/^(비겁|식상|재성|관성|인성)이 (많아|없어) /, '').replace('크는 날이에요', '크는 편이에요').replace('불빛이 흔들리듯 ', ''); }
+function quizLines(r, inp) { // 문제에 쓰는 항목만 골라 이름을 붙인다. 넘치거나 없는 기운(mn)은 한 사람에게 여럿일 수 있다
+  var R = readSaju(r, inp, QZ_AT), I = ILJU[r.day], o = { il1: [bare(I[1])], il2: [bare(I[2])], mn: [] };
+  R.items.concat(moreSaju(r, inp, R.a, QZ_AT).items).forEach(function(x){
+    var m = /^(day|many|none|outer|work|place|money|leak|close|love|mate)/.exec(x.id), k = m && (/^(many|none)$/.test(m[1]) ? 'mn' : m[1]);
+    if (k) (o[k] = o[k] || []).push(bare(x.t));
+  });
+  return o;
+}
+function quizKey(i) { return JSON.stringify([i.cal, i.leap, i.y, i.m, i.d, i.unknown ? '' : i.hh * 60 + i.mi, i.sex, PLACES[i.place][0], i.jasi, i.corr]); }
+function strangerOf(inp, sd, q) {
+  var y = sd.y - 12 + q(25), p;
+  if (y < 1900) y += 25; if (y > 2050) y -= 25;
+  p = parts(Date.UTC(y, 0, 1 + q(365)));
+  return Object.assign({}, inp, { cal: 'solar', leap: false, y: p.y, m: p.m, d: p.d, hh: inp.unknown ? 0 : q(24), mi: inp.unknown ? 0 : q(60) });
+}
+function makeQuiz(inp, r) { // → [{ n 이름, me 내 풀이의 자리(0 가, 1 나), card [가의 문장들, 나의 문장들] }]
+  var q = dice(hash32(quizKey(inp))), sd = toSolarDate(inp), mine = quizLines(r, inp), his, use;
+  function only(A, B) { return A.filter(function(t){ return B.indexOf(t) < 0; })[0]; } // 한쪽에만 해당하는 문장
+  do {
+    var v = strangerOf(inp, sd, q), rv = computePillars(v); use = null;
+    if (rv.error) continue;
+    his = quizLines(rv, v);
+    use = QZ.map(function(z){ return z[1].filter(function(k){ return only(mine[k], his[k]) && only(his[k], mine[k]); }); });
+  } while (!use || use.some(function(L){ return L.length < 2; })); // 견줄 문장이 둘은 있어야 문제가 된다
+  return QZ.map(function(z, i){
+    var a = use[i].map(function(k){ return only(mine[k], his[k]); }), b = use[i].map(function(k){ return only(his[k], mine[k]); }), me = q(2);
+    return { n: z[0], me: me, card: me ? [b, a] : [a, b], keys: use[i] };
+  });
+}
+
+// ---------- 결과 코드 ----------
+// 별명과 점수만 오간다. 생년월일은 물론, 생년월일로 만든 값도 넣지 않는다(짧은 값이라도 거꾸로 짐작할 수 있다).
+// Q1-점수 네 글자-무작위 네 글자-확인 두 글자. 헷갈리는 I, L, O, U는 쓰지 않는다.
+var B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', QF = { unk: 1, seen: 2, again: 4 };
+function b32(n, len) { var s = ''; while (len--) { s = B32.charAt(n % 32) + s; n = Math.floor(n / 32); } return s; }
+function quizCheck(s) { return b32(hash32('Q1' + s) % 1024, 2); }
+function packQuiz(R, flag, id) { // R: [[맞힘 0·1, 내 풀이 점수, 남의 풀이 점수] 셋]
+  var v = b32(R.reduce(function(n, x){ return n * 50 + x[0] * 25 + (x[1] - 1) * 5 + x[2] - 1; }, 0) * 8 + flag, 4);
+  return 'Q1-' + v + '-' + id + '-' + quizCheck(v + id);
+}
+function unpackQuiz(c) { // → { R, flag, hit 맞힌 횟수, me 내 풀이 점수의 합, you 남의 풀이 점수의 합 } 또는 null
+  var m = /^Q1-([0-9A-HJKMNP-TV-Z]{4})-([0-9A-HJKMNP-TV-Z]{4})-([0-9A-HJKMNP-TV-Z]{2})$/.exec(String(c)); if (!m || quizCheck(m[1] + m[2]) !== m[3]) return null;
+  var n = m[1].split('').reduce(function(n, x){ return n * 32 + B32.indexOf(x); }, 0), flag = n % 8, R = []; n = (n - flag) / 8;
+  for (var i = 0; i < 3; i++) { var x = n % 50; R.unshift([x >= 25 ? 1 : 0, Math.floor(x % 25 / 5) + 1, x % 5 + 1]); n = (n - x) / 50; }
+  function sum(k) { return R[0][k] + R[1][k] + R[2][k]; }
+  return n ? null : { R: R, flag: flag, hit: sum(0), me: sum(1), you: sum(2) };
+}
+function avg3(s) { return (Math.round(s / 3 * 10) / 10).toFixed(1); }
+function quizMsg(name, code) {
+  var u = unpackQuiz(code);
+  return '[여덟 글자 풀이 맞히기]\n별명: ' + name + '\n3번 가운데 ' + u.hit + '번 맞힘\n내 풀이 ' + avg3(u.me) + '점, 남의 풀이 ' + avg3(u.you) + '점\n코드: ' + code;
+}
+// 받은 메시지에서 결과를 찾는다. 여러 개를 한꺼번에 붙여 넣어도 된다
+function readMsgs(text) {
+  var t = String(text).replace(/[\u2010-\u2015\u2212\uff0d]/g, '-'), re = /Q1-[0-9A-Z-]*/gi, L = [], bad = 0, at = 0, m;
+  while (m = re.exec(t)) {
+    var c = m[0].toUpperCase().slice(0, 15).replace(/O/g, '0').replace(/[IL]/g, '1'), nm = '';
+    t.slice(at, m.index).replace(/별명\s*[::]\s*([^\n]*)/g, function(_, x){ nm = x.trim(); }); at = re.lastIndex;
+    if (unpackQuiz(c)) L.push({ n: nm.slice(0, 12), c: c }); else bad++;
+  }
+  return { L: L, bad: bad };
+}
+
+// ---------- 모은 결과 셈 ----------
+// 다시 한 결과는 답을 본 뒤라 모두 빼고, 풀이를 먼저 본 사람은 정답률에서만 뺀다
+function tailHalf(k, n) { // 찍어서(반반) n번 가운데 k번 이상 맞힐 확률
+  var p = 0, c = 1; for (var i = 0; i <= n; i++) { if (i >= k) p += c; c = c * (n - i) / (i + 1); } return p / Math.pow(2, n);
+}
+function tallyQuiz(rows) {
+  var L = rows.map(function(x){ return { n: x.n, c: x.c, u: unpackQuiz(x.c) }; }), one = L.filter(function(x){ return !(x.u.flag & QF.again); }), fair = one.filter(function(x){ return !(x.u.flag & QF.seen); });
+  function add(A, k) { return A.reduce(function(s, x){ return s + x.u[k]; }, 0); }
+  var hit = add(fair, 'hit'), n = fair.length * 3;
+  return { L: L, one: one.length, fair: fair.length, like: one.filter(function(x){ return x.u.me >= 12; }).length, hit: hit, n: n, p: n ? tailHalf(hit, n) : 1,
+    me: one.length ? add(one, 'me') / one.length / 3 : 0, you: one.length ? add(one, 'you') / one.length / 3 : 0 };
+}
+function noteOf(f) { return [f & QF.again ? '다시 한 결과' : '', f & QF.seen ? '풀이를 먼저 봄' : '', f & QF.unk ? '태어난 시각 모름' : ''].filter(Boolean).join(', '); }
+function quizSheet(rows) { // 내보내는 표
+  var S = tallyQuiz(rows), H = ['번호', '별명'];
+  QZ.forEach(function(z){ H.push(z[0] + ' 맞힘', z[0] + ' 내 풀이 점수', z[0] + ' 남의 풀이 점수'); });
+  var A = [H.concat('맞힌 횟수(3번 중)', '내 풀이 평균', '남의 풀이 평균', '내 풀이 4점 이상', '비고', '코드')];
+  S.L.forEach(function(x, i){ A.push([i + 1, x.n].concat(x.u.R.reduce(function(a, r){ return a.concat(r[0] ? 'O' : 'X', r[1], r[2]); }, []), x.u.hit, avg3(x.u.me), avg3(x.u.you), x.u.me >= 12 ? '예' : '아니요', noteOf(x.u.flag), x.c)); });
+  if (S.one) A.push([], ['모아 보면'], ['내 풀이에 평균 4점 이상 준 사람', S.like + '명', S.one + '명 중'], ['내 풀이 평균', S.me.toFixed(1)], ['남의 풀이 평균', S.you.toFixed(1)]);
+  if (S.n) A.push(['맞힌 횟수', S.hit + '번', S.n + '번 중'], ['맞힌 비율', Math.round(S.hit / S.n * 100) + '%'], ['모두 찍어도 이만큼 이상 맞힐 확률', pct(S.p)]);
+  return A;
+}
+function pct(p) { p *= 100; return p < .1 ? '0.1% 미만' : (p >= 10 ? Math.round(p) : Math.round(p * 10) / 10) + '%'; }
+function cell(x) { x = String(x); return /^[=+\-@\t\r]/.test(x) ? "'" + x : x; } // 별명이 표 계산 프로그램에서 수식으로 읽히지 않게
+function toCsv(A) { return '\ufeff' + A.map(function(r){ return r.map(function(x){ x = cell(x); return /[",\r\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(','); }).join('\r\n') + '\r\n'; }
+function toTsv(A) { return A.map(function(r){ return r.map(function(x){ return cell(x).replace(/\s+/g, ' '); }).join('\t'); }).join('\n'); }
+
+// ---------- 화면 ----------
+var ORDN = ['첫', '두', '세'], HITS = ['세 번 모두 빗나갔어요', '세 번 가운데 한 번 맞혔어요', '세 번 가운데 두 번 맞혔어요', '세 번 모두 맞혔어요'];
+function gana(k, tag, body) { return '<' + tag + ' class="gn ' + (k ? 'na' : 'ga') + '">' + (body || '') + '<b>' + (k ? '나' : '가') + '</b></' + tag + '>'; }
+function dyeBar(v) { return '<span class="dy sm" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function(n){ return '<i class="d' + n + (n <= v ? ' on' : '') + '"></i>'; }).join('') + '</span>'; }
+function rateHtml(k, v) {
+  return '<fieldset class="rate"><legend>나와 얼마나 맞나요?</legend><div class="dy">' + [1, 2, 3, 4, 5].map(function(n){
+    return '<label class="d' + n + (n <= v ? ' on' : '') + '"><input type="radio" name="rt' + k + '" value="' + n + '"' + (n === v ? ' checked' : '') + ' aria-label="' + (k ? '나' : '가') + ' 풀이 ' + n + '점"><span>' + n + '</span></label>'; }).join('') +
+    '</div><p class="ends"><span>전혀 안 맞아요</span><span>아주 잘 맞아요</span></p><p class="err" role="alert"></p></fieldset>';
+}
+function askHtml(z, i) {
+  var Q = z.q[i], A = z.ans[i];
+  return '<div class="top">' + backBtn() + '<span class="prog" role="img" aria-label="세 문제 가운데 ' + ORDN[i] + ' 번째">' + [0, 1, 2].map(function(n){ return '<i' + (n <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>' +
+    '<form novalidate class="ask"><div class="qcs">' + [0, 1].map(function(k){ return '<section class="qc">' + gana(k, 'h2') + Q.card[k].map(function(t){ return P(t); }).join('') + rateHtml(k, A.s[k]) + '</section>'; }).join('') + '</div>' +
+    '<div class="wh"><fieldset><legend>어느 쪽이 내 풀이일까요?</legend><div class="gns">' + [0, 1].map(function(k){ return gana(k, 'label', '<input type="radio" name="wh" value="' + k + '"' + (A.p === k ? ' checked' : '') + '>'); }).join('') + '</div></fieldset><p class="hint">헷갈려도 하나는 골라 주세요.</p>' +
+    '<button class="go">' + (i < 2 ? '다음 문제' : '결과 보기') + '</button><p class="err" role="alert"></p></div></form>';
+}
+function sendHtml(msg, lab, main) { // 보낼 글과 단추. 보내기를 못 쓰는 브라우저에서는 복사만 둔다
+  var can = typeof navigator.share === 'function';
+  return '<div class="snd"><p class="msg">' + esc(msg) + '</p>' + (can ? '<button type="button" class="' + (main ? 'go' : 'btn') + '" data-act="qsend">' + lab + ' 보내기</button><button type="button" class="tx" data-act="qcopy">복사해서 보내기</button>' : '<button type="button" class="' + (main ? 'go' : 'btn') + '" data-act="qcopy">' + lab + ' 복사하기</button>') + '<p class="hint now" aria-live="polite"></p></div>';
+}
+function endHtml(z) {
+  var u = unpackQuiz(z.code);
+  return '<div class="split qe"><div><p>링크를 준 사람에게 아래 글을 보내 주세요. 별명과 점수만 들어 있어요.</p>' + sendHtml(quizMsg(z.o.name, z.code), '결과', true) +
+    '<p class="aft">내 풀이에는 평균 <b>' + avg3(u.me) + '점</b>, 남의 풀이에는 평균 <b>' + avg3(u.you) + '점</b>을 주었어요. ' + (u.hit === 3 ? '찍어서 세 번 모두 맞힐 확률은 여덟 번에 한 번이에요. ' : '찍기만 해도 한두 번은 맞아요. ') + '여러 사람의 결과를 모아야 뜻이 생겨요.</p>' +
+    z.q.map(function(Q, i){ var R = u.R[i];
+      return '<div class="qr"><div class="part"><h3>' + Q.n + '</h3>' + chip(R[0] ? 'good' : 'hard', R[0] ? '맞혔어요' : '빗나갔어요') + '</div><ul><li><span>내 풀이</span>' + dyeBar(R[1]) + '<b>' + R[1] + '점</b></li><li><span>남의 풀이</span>' + dyeBar(R[2]) + '<b>' + R[2] + '점</b></li></ul>' +
+        '<details><summary>풀이 다시 보기</summary>' + [Q.me, 1 - Q.me].map(function(k){ return '<p class="lead">' + (k === Q.me ? '내 풀이' : '남의 풀이') + ' (' + (k ? '나' : '가') + ')</p>' + Q.card[k].map(function(t){ return P(t); }).join(''); }).join('') + '</details></div>'; }).join('') +
+    '<p class="hint aft">남의 풀이는 실제 사람의 것이 아니라, 나이가 비슷한 가상의 생일로 만든 거예요.</p></div>' +
+    '<aside><div class="bleed">' + clothHtml(z.o.r, { cls: 'sew' }) + '</div>' + colRow(z.o.r) + '<p class="aft">가려 두었던 내 여덟 글자예요. 문장마다 어느 글자를 보고 한 말인지는 전체 풀이에 나와요.</p><button type="button" class="btn" data-act="qfull">내 사주 전체 보기</button></aside></div>';
+}
+function tableHtml(rows) { // 모은 결과
+  if (!rows.length) return '<h2>3. 모은 결과</h2><p>아직 넣은 결과가 없어요. 받은 메시지를 넣으면 여기에 표가 생겨요.</p>';
+  var S = tallyQuiz(rows), saw = S.one - S.fair, dup = S.L.length - S.one;
+  return '<h2>3. 모은 결과</h2><table class="qt"><thead><tr><th scope="col">별명</th><th scope="col">맞힘</th><th scope="col">내<br>풀이</th><th scope="col">남의<br>풀이</th><td></td></tr></thead><tbody>' + S.L.map(function(x, i){ var t = noteOf(x.u.flag);
+      return '<tr><th scope="row">' + (esc(x.n) || '별명 없음') + (t ? '<small>' + t + '</small>' : '') + '</th><td><span class="ox" role="img" aria-label="3번 중 ' + x.u.hit + '번">' + x.u.R.map(function(r){ return '<i' + (r[0] ? ' class="on">O' : '>X') + '</i>'; }).join('') + '</span></td><td' + (x.u.me >= 12 ? ' class="hi"' : '') + '>' + avg3(x.u.me) + '</td><td>' + avg3(x.u.you) + '</td><td><button type="button" class="tx del" data-del="q' + i + '" aria-label="' + (esc(x.n) || '별명 없음') + ' 지우기">지우기</button></td></tr>'; }).join('') + '</tbody></table>' +
+    '<p class="hint aft">맞힘은 성격, 일과 돈, 사람과 연애 차례예요. 점수는 세 문제의 평균이고, 4점 이상은 초록색이에요. 연습 삼아 해 본 것은 지우고 보세요.</p>' +
+    (S.one ? '<div class="sums"><div><p class="lead">내 풀이에 평균 4점 이상 준 사람</p><p class="big">' + S.one + '명 중 ' + S.like + '명</p><p class="hint">' + (S.like >= 3 ? '목표인 3명을 채웠어요.' : '목표는 3명이에요.') + '</p></div>' +
+      '<div><p class="lead">점수 평균</p><p class="big">내 풀이 ' + S.me.toFixed(1) + '점, 남의 풀이 ' + S.you.toFixed(1) + '점</p><p class="hint">두 점수가 비슷하면 누구에게나 맞을 말로 읽혔다는 뜻이에요.</p></div>' : '') +
+    (S.n ? '<div><p class="lead">내 것을 알아본 비율</p><p class="big">' + S.n + '번 중 ' + S.hit + '번, ' + Math.round(S.hit / S.n * 100) + '%</p><p class="hint">' + (S.p < .001 ? '모두 찍었다면 이만큼 맞히는 일은 천 번에 한 번도 안 돼요. ' : '모두 찍어도 이만큼 이상 맞힐 확률이 ' + pct(S.p) + '예요. ') + (S.p < .05 ? '우연이라고 보기 어려운 결과예요.' : '아직 우연과 구분되지 않아요. 5%보다 작아야 우연이 아니라고 볼 만해요.') + '</p></div>' : '') + (S.one ? '</div>' : '') +
+    (saw && S.one ? '<p class="hint aft">풀이를 먼저 본 ' + saw + '명은 알아본 비율에서 뺐어요.</p>' : '') + (dup ? '<p class="hint aft">다시 한 결과 ' + dup + '개는 답을 본 뒤라 셈에서 뺐어요.</p>' : '') +
+    '<div class="go2"><button type="button" data-act="qcsv">엑셀 파일로 저장</button><button type="button" data-act="qtsv">표 복사하기</button></div><p class="hint now" id="qsaved" aria-live="polite"></p><p class="hint"><button type="button" class="tx" data-del="qall">모두 지우기</button></p>';
+}
+
 // ---------- 화면 ----------
 var HEAD = { saju: ['1분까지 따지는 사주','태어난 시·군의 해 위치로 시를 정하고, 문장마다 어느 글자를 보고 한 말인지 보여 드려요.'], match: ['두 사람의 궁합','연인, 부부, 친구, 직장 동료, 동업자, 선후배. 여섯 사이를 따로 살펴 순위를 매겨요.'],
-  today: ['오늘의 운세','내 여덟 글자와 오늘의 글자를 견줘요. 한 달 달력, 날 고르기, 신년운세도 여기서 봐요.'], dream: ['간밤의 꿈','꿈에 나온 것을 적거나 아래 조각을 눌러 보세요.'] };
+  today: ['오늘의 운세','내 여덟 글자와 오늘의 글자를 견줘요. 한 달 달력, 날 고르기, 신년운세도 여기서 봐요.'], dream: ['간밤의 꿈','꿈에 나온 것을 적거나 아래 조각을 눌러 보세요.'],
+  quiz: ['어느 쪽이 내\u00a0사주일까요?','내 풀이와 남의 풀이를 이름표 없이 보여 드려요. 읽고 내 것을 골라 보세요. 5분이면 돼요.'], table: ['받은 결과 모으기','지인들이 보낸 결과를 넣으면 표로 정리돼요. 표는 이 기기에만 남아요.'] };
 function headText(h) { $('#title').textContent = h[0]; $('#sub').textContent = h[1] || ''; }
 function page(k) { return $('#p-' + k); }
 
 // ---------- 입력 서식: 왼쪽에 항목, 오른쪽에 칸 ----------
 function row(lab, forId, body, cls) { return '<div class="row' + (cls ? ' ' + cls : '') + '">' + (forId ? '<label class="lab" for="' + forId + '">' : '<span class="lab">') + lab + (forId ? '</label>' : '</span>') + '<div class="val">' + body + '</div></div>'; }
-function formHtml(id, title, open, load) {
+function formHtml(id, title, open, load, nick) {
   return '<div class="person" data-id="' + id + '">' + (title ? '<h2 class="who">' + title + '</h2>' : '') +
     (load ? '<div class="load" hidden>' + row('불러오기', id + 'load', '<select id="' + id + 'load"></select><p class="hint">전에 본 사주에서 고를 수 있어요.</p>') + '</div>' : '') +
-    row('이름', id + 'nm', '<input type="text" id="' + id + 'nm" class="nm" maxlength="12" autocomplete="off" placeholder="적지 않아도 됩니다">') +
-    row('성별', '', pick(id + 'sex', [['1','남'],['0','여']])) +
+    row(nick ? '별명' : '이름', id + 'nm', '<input type="text" id="' + id + 'nm" class="nm" maxlength="12" autocomplete="off" placeholder="' + (nick || '적지 않아도 됩니다') + '">') +
+    row('성별', '', pick(id + 'sex', nick ? [['1','남',false],['0','여',false]] : [['1','남'],['0','여']])) +
     row('생년월일', id + 'ymd', '<input type="text" id="' + id + 'ymd" class="ymd" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="19900315">' + pick(id + 'cal', [['solar','양력'],['lunar','음력'],['leap','윤달']]) + '<p class="hint read" aria-live="polite"></p>') +
     row('태어난 곳', id + 'pl', '<div class="places"><select id="' + id + 'pl" class="pl">' + PLACES.map(function(p, i){ return p.length > 2 ? '' : '<option value="' + i + '">' + p[0] + '</option>'; }).join('') + '</select><select id="' + id + 'sub" class="sub" aria-label="태어난 시·군" hidden></select></div>') +
     row('태어난 시각', id + 'tm', '<div class="two"><span class="tmw"><input type="time" id="' + id + 'tm" class="tm"></span><label class="chk"><input type="checkbox" id="' + id + 'unk" class="unk"><span>모름</span></label></div><p class="hint now" aria-live="polite"></p>') +
@@ -10921,7 +11128,7 @@ function refresh(el) {
       (x.side ? '<em>' + (x.side < 0 ? '전날 일주로 봐요' : optOf('jasi', 'next') === 'yaja' ? '야자시, 그날 일주로 봐요' : '다음 날 일주로 봐요') + '</em>' : '') + '</button>'; }).join('');
 }
 document.addEventListener('input', function(e){
-  var p = e.target.closest('.person'); if (!p) return;
+  var h = e.target.closest('.home form'), p = e.target.closest('.person'); if (h && $('.err', h)) $('.err', h).textContent = ''; if (!p) return;
   if (e.target.classList.contains('nm')) return;
   if (e.target.classList.contains('tm')) p.dataset.run = '';
   refresh(p);
@@ -11022,17 +11229,21 @@ function go(h) {
   route();
 }
 function show(k, html, title, sub) { $('.res', page(k)).innerHTML = html; state[k + 'T'] = [title, sub]; state[k + 'R'] = true; go(k + '-result'); }
-function fail(form, o) { $('.err', form).textContent = o.error; if (o.focus) { o.focus.focus(); } }
+function fail(form, o) { // 알림을 고칠 칸 바로 아래로 옮긴다. 단추 옆에 두면 화면 밖이라 안 보인다
+  var er = $('.err', form), at = o.focus && o.focus.closest('.val'); if (at) at.appendChild(er); else $('.go', form).insertAdjacentElement('afterend', er);
+  er.textContent = o.error; if (o.focus) { o.focus.focus({ preventScroll: true }); (at || o.focus).scrollIntoView({ block: 'center' }); }
+}
 function dreamName(d) { return d[0] + (/꿈$/.test(d[0]) || (d[0] !== '곰' && (d[0].charCodeAt(d[0].length - 1) - 44032) % 28 === 16) ? '' : ' 꿈'); }
 function route() {
   var h = location.hash.slice(1), k = h.split('-')[0], sub = h.slice(k.length + 1); if (!HEAD[k]) { k = 'saju'; sub = ''; }
   if (k === 'dream' && /^\d+$/.test(sub) && DREAMS[+sub]) { var d = DREAMS[+sub]; $('.res', page(k)).innerHTML = dreamHtml([{ d: d, scenes: d[4].map(function(){ return false; }) }], ''); state.dreamT = [dreamName(d), '']; state.dreamR = false; }
-  else if (sub && !(sub === 'result' && state[k + 'R'])) { sub = ''; history.replaceState(history.state, '', '#' + k); }
+  else if (sub && !(k === 'quiz' ? quizAt(sub) : sub === 'result' && state[k + 'R'])) { sub = ''; history.replaceState(history.state, '', '#' + k); }
   document.documentElement.dataset.k = k;
   Object.keys(HEAD).forEach(function(x){ page(x).hidden = x !== k; });
   $('.home', page(k)).hidden = !!sub; $('.res', page(k)).hidden = !sub;
   document.querySelectorAll('nav a').forEach(function(a){ if (a.hash === '#' + k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   headText(sub ? state[k + 'T'] : HEAD[k]);
+  if (k === 'quiz' && !sub) drawLast();
   // 앞에서 넣은 생일을 이어서 쓴다(이 화면의 메모리에서만)
   if (!sub && state.src && (k === 'match' || k === 'today')) { var to = $('.person', page(k)); if (!$('.ymd', to).value && to !== state.src) copyPerson(state.src, to); }
   window.scrollTo(0, pos[location.hash] || 0); spy();
@@ -11188,7 +11399,8 @@ document.addEventListener('click', function(e){
   }
   if (D.del) { // 잘못 눌러 지우지 않게 두 번 누른다
     if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = D.del.slice(1) === 'all' ? '한 번 더 누르면 모두 지워져요' : '정말 지우기'; setTimeout(function(){ if (b.isConnected) { b.classList.remove('sure'); b.textContent = D.del.slice(1) === 'all' ? '모두 지우기' : '지우기'; } }, 4000); return; }
-    var w = D.del.charAt(0); if (D.del.slice(1) === 'all') mem[w] = []; else mem[w].splice(+D.del.slice(1), 1);
+    var w = D.del.charAt(0), dl = w === 'q' ? qrows : mem[w]; if (D.del.slice(1) === 'all') dl.length = 0; else dl.splice(+D.del.slice(1), 1);
+    if (w === 'q') { storeQuiz(); return drawTable(); }
     store(); return drawSaved();
   }
   var a = D.act, k = b.closest('main>section').id.slice(2);
@@ -11203,7 +11415,86 @@ document.addEventListener('click', function(e){
   }
   if (a === 'share') { var sb = b.closest('.sh'); sb.innerHTML = '<h3>그림으로 저장하기</h3>' + pick('lt', [['0','색만'],['1','여덟 글자까지']]) + '<p class="hint">글자를 넣으면 태어난 날을 짐작할 수 있어요. 여럿에게 보낼 때는 색만 두는 편이 안전해요. 이름과 생년월일은 넣지 않아요.</p><div class="shv"><p class="hint aft">그림을 그리고 있어요.</p></div>'; drawShare(sb); }
   if (a === 'send') navigator.share({ files: [state.file] }).catch(function(){});
+  if (a === 'qsend' || a === 'qcopy') {
+    var sd = b.closest('.snd'), msg = $('.msg', sd).textContent, nt = $('.now', sd), DONE = '복사했어요. 보낼 대화창에 붙여 넣으세요.';
+    if (a === 'qcopy') copyText(msg, nt, DONE); else navigator.share({ text: msg }).catch(function(x){ if (!x || x.name !== 'AbortError') copyText(msg, nt, DONE); }); // 보내기를 닫은 것은 실수가 아니다
+  }
+  if (a === 'qfull') { copyPerson($('.person', page('quiz')), $('.person', page('saju'))); saveP(state.qz.o); runSaju(state.qz.o); }
+  if (a === 'qtsv') copyText(toTsv(quizSheet(qrows)), $('#qsaved'), '복사했어요. 엑셀이나 구글 시트의 빈 칸에 붙여 넣으세요.');
+  if (a === 'qcsv') {
+    var cu = URL.createObjectURL(new Blob([toCsv(quizSheet(qrows))], { type: 'text/csv;charset=utf-8' })), ca = document.createElement('a');
+    ca.href = cu; ca.download = 'yeodeol-geulja-quiz.csv'; document.body.appendChild(ca); ca.click(); ca.remove(); setTimeout(function(){ URL.revokeObjectURL(cu); }, 60000);
+    $('#qsaved').textContent = '내려받은 파일 목록에서 yeodeol-geulja-quiz.csv를 여세요. 안 보이면 표 복사하기를 쓰세요.';
+  }
 });
+
+// ---------- 풀이 맞히기와 결과 모으기 ----------
+var QKEY = 'saju-quiz-1', qrows = []; // [{ n 별명, c 결과 코드, k 이 기기에서 한 것이면 입력값의 지문(다시 했는지 보는 데만 쓴다) }]
+var QUIZ_AT = location.protocol === 'https:' && /\.github\.io$/.test(location.hostname) ? location.origin + '/quiz' : location.href.split('#')[0] + '#quiz';
+var INVITE = '사주 풀이가 정말 맞는지 알아보는 테스트예요. 5분이면 돼요.\n1. 링크를 열고 별명, 생년월일, 태어난 시각과 곳을 넣어요.\n2. 풀이 두 개를 읽고 점수를 매긴 다음, 내 것 같은 쪽을 골라요. 세 번이에요.\n3. 마지막 화면에 나오는 결과를 저에게 보내 주세요.\n생년월일은 저에게도 보이지 않아요.\n' + QUIZ_AT;
+function loadQuiz() { try { var j = JSON.parse(localStorage.getItem(QKEY)); if (Array.isArray(j)) qrows = j.filter(function(x){ return x && unpackQuiz(x.c); }); } catch (e) {} return qrows; }
+function storeQuiz() { try { localStorage.setItem(QKEY, JSON.stringify(qrows)); } catch (e) {} }
+function drawTable() {
+  var inv = '<p>아래 글을 지인에게 보내세요.</p>' + sendHtml(INVITE, '안내 글'), n = qrows.length > 0;
+  if (state.inv !== n) { state.inv = n; $('#qinv').innerHTML = n ? '<details><summary>안내 글 다시 보기</summary><div>' + inv + '</div></details>' : inv; } // 결과가 모이기 시작하면 접어 둔다
+  $('#qt').innerHTML = tableHtml(qrows);
+}
+function drawLast() { // 보내기 전에 화면을 닫았어도 다시 보낼 수 있게 한다
+  var x = loadQuiz().filter(function(x){ return x.k; }).pop();
+  $('#qlast').innerHTML = x ? '<h2>지난번 결과</h2><p>아직 보내지 않았다면 여기서 보낼 수 있어요.</p>' + sendHtml(quizMsg(x.n, x.c), '결과') : '';
+}
+function copyText(t, note, done) {
+  function tell(ok) { note.textContent = ok ? done : '이 브라우저에서는 복사가 막혀 있어요. 글을 길게 눌러 복사해 주세요.'; }
+  function old() {
+    var a = document.createElement('textarea'), ok = false; a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+    try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); tell(ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ tell(true); }, old); else old();
+}
+function sawBefore(i) { // 이 기기에서 같은 사람의 사주나 궁합을 이미 열어 보았는지
+  return folk().some(function(s){ var j = s.inp; return j.y === i.y && j.m === i.m && j.d === i.d && j.cal === i.cal && j.sex === i.sex; });
+}
+function quizAt(sub) { // 문제와 결과 화면을 그린다. 아직 볼 수 없는 화면이면 false
+  var z = state.qz, i = +sub - 1; if (!z || !(sub === 'end' ? z.code : !z.code && i <= z.at && z.ans[i])) return false;
+  $('.res', page('quiz')).innerHTML = sub === 'end' ? endHtml(z) : askHtml(z, i);
+  state.quizT = sub === 'end' ? [HITS[unpackQuiz(z.code).hit], ''] : [z.q[i].n, '세 문제 가운데 ' + ORDN[i] + ' 번째예요. 하나는 내 풀이이고 하나는 남의 풀이예요.'];
+  return true;
+}
+function endQuiz(z) {
+  var key = hash32(quizKey(z.o.inp)), id = new Uint32Array(1); crypto.getRandomValues(id); loadQuiz();
+  z.code = packQuiz(z.q.map(function(Q, i){ var A = z.ans[i]; return [A.p === Q.me ? 1 : 0, A.s[Q.me], A.s[1 - Q.me]]; }),
+    (z.o.inp.unknown ? QF.unk : 0) + (z.seen ? QF.seen : 0) + (qrows.some(function(x){ return x.k === key; }) ? QF.again : 0), b32(id[0] % 1048576, 4));
+  qrows.push({ n: z.o.name, c: z.code, k: key }); storeQuiz(); drawTable();
+}
+$('form', page('quiz')).innerHTML = '<h2>태어난 때와 곳</h2>' + formHtml('q', '', false, false, '받는 사람이 알아볼 이름') + row('내 풀이', '', pick('seen', [['0','처음 봐요',false],['1','본 적 있어요',false]]) + '<p class="hint">이 사이트에서 내 사주를 본 적이 있나요?</p>') + '<button class="go">시작하기</button>' + GO;
+$('form', page('quiz')).addEventListener('submit', function(e){
+  e.preventDefault(); $('.err', this).textContent = '';
+  var el = $('.person', this), nm = $('.nm', el), sn = $('[name=seen]:checked', this); if (!nm.value.trim()) return fail(this, { error: '별명을 적어 주세요. 결과를 받는 사람이 누구 것인지 알아보는 데만 써요.', focus: nm });
+  if (!$('[name=qsex]:checked', el)) return fail(this, { error: '성별을 골라 주세요.', focus: $('[name=qsex]', el) }); // 미리 골라 두면 바꾸지 않고 지나쳐 남의 풀이가 나올 수 있다
+  var o = readPerson(el); if (o.error) return fail(this, o);
+  if (!sn) return fail(this, { error: '이 사이트에서 내 사주를 본 적이 있는지 골라 주세요.', focus: $('[name=seen]', this) });
+  document.activeElement.blur(); state.qz = { o: o, seen: sn.value === '1' || sawBefore(o.inp), q: makeQuiz(o.inp, o.r), ans: QZ.map(function(){ return { s: [0, 0], p: -1 }; }), at: 0, code: '' }; go('quiz-1');
+});
+$('.res', page('quiz')).addEventListener('change', function(e){
+  var z = state.qz, A = z.ans[+location.hash.slice(-1) - 1], t = e.target, v = +t.value; if (!A) return;
+  if (t.name === 'wh') { A.p = v; $('.wh .err', this).textContent = ''; }
+  else { A.s[+t.name.slice(2)] = v; t.closest('.dy').querySelectorAll('label').forEach(function(l, n){ l.classList.toggle('on', n < v); }); $('.err', t.closest('.rate')).textContent = ''; }
+});
+$('.res', page('quiz')).addEventListener('submit', function(e){
+  e.preventDefault(); var z = state.qz, i = +location.hash.slice(-1) - 1, A = z.ans[i], k = A.s.indexOf(0), f;
+  if (k >= 0) { f = this.querySelectorAll('.rate')[k]; $('.err', f).textContent = (k ? '나' : '가') + ' 풀이의 점수를 골라 주세요.'; f.scrollIntoView({ block: 'center' }); return $('input', f).focus({ preventScroll: true }); }
+  if (A.p < 0) { $('.wh .err', this).textContent = '어느 쪽이 내 풀이인지 골라 주세요.'; return $('.wh input', this).focus({ preventScroll: true }); }
+  if (i < 2) { z.at = Math.max(z.at, i + 1); go('quiz-' + (i + 2)); } else { endQuiz(z); go('quiz-end'); }
+});
+$('form', page('table')).addEventListener('submit', function(e){
+  e.preventDefault(); var ta = $('#qpaste'), er = $('.err', this), G = readMsgs(ta.value), add = [], old = 0, nt = $('#qadded'); er.textContent = nt.textContent = '';
+  if (!ta.value.trim()) { er.textContent = '받은 메시지를 붙여 넣어 주세요.'; return ta.focus(); }
+  if (!G.L.length && !G.bad) { er.textContent = '결과 코드를 찾지 못했어요. 받은 메시지를 처음부터 끝까지 복사해 넣어 주세요.'; return; }
+  loadQuiz(); G.L.forEach(function(x){ if (qrows.some(function(y){ return y.c === x.c; })) old++; else { qrows.push(x); add.push(x.n || '별명 없음'); } });
+  if (G.bad) er.textContent = '코드 ' + G.bad + '개는 글자가 빠지거나 바뀌어 읽지 못했어요. 그 메시지를 다시 복사해 주세요.'; else { ta.value = ''; document.activeElement.blur(); }
+  nt.textContent = (add.length ? add.join(', ') + ' 님의 결과를 넣었어요. ' : '') + (old ? old + '개는 이미 표에 있어요.' : ''); storeQuiz(); drawTable();
+});
+
 var QUILT = [['돼지','己',4],['뱀','乙',2],['이가 빠짐','辛',3],['똥','戊',3],['물','壬',2],['불','丙',4],['돌아가신 분','癸',3],['쫓김','庚',3],['임신과 출산','丁',4],['돈','甲',2]];
 $('#popular').innerHTML = QUILT.map(function(x){ var d = DYE[x[1]]; return '<button type="button" class="q q' + x[2] + '" data-dream="' + DREAMS.findIndex(function(z){ return z[0] === x[0]; }) + '" style="--c:' + d[0] + ';color:' + d[1] + '"><b>' + x[0] + '</b></button>'; }).join('');
 var CATS = DREAMS.reduce(function(o, d){ if (o.indexOf(d[1]) < 0) o.push(d[1]); return o; }, []);
@@ -11211,7 +11502,7 @@ $('#cats').innerHTML = pick('cat', CATS.map(function(c){ return [c, c]; }));
 function drawCat() { var c = $('[name=cat]:checked').value; $('#catList').innerHTML = DREAMS.map(function(d, i){ return d[1] === c ? dreamBtn(i) : ''; }).join(''); }
 $('#cats').addEventListener('change', drawCat); drawCat();
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-loadSaved(); drawSaved(); drawNow(); drawDayCard(); $('#why').innerHTML = whyHtml();
+loadSaved(); drawSaved(); loadQuiz(); drawTable(); drawNow(); drawDayCard(); $('#why').innerHTML = whyHtml();
 document.querySelectorAll('.person').forEach(refresh);
 setInterval(function(){ if (!document.hidden && !page('saju').hidden && !$('.home', page('saju')).hidden) drawNow(); }, 5000);
 window.addEventListener('hashchange', route); route();
