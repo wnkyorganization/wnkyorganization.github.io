@@ -95,23 +95,19 @@ form>h2{padding-top:44px}
 .row{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .person>.row:first-of-type{border-top:2px solid var(--ink)}
 .lab{align-self:start;min-height:44px;display:flex;align-items:center}
-input[type=text],input[type=search],input[type=time],select,textarea{width:100%;min-height:48px;padding:6px 12px;border:1px solid var(--edge);background-color:var(--fld);-webkit-appearance:none;appearance:none;text-align:left;font-size:18px}
+input[type=text],input[type=search],select,textarea{width:100%;min-height:48px;padding:6px 12px;border:1px solid var(--edge);background-color:var(--fld);-webkit-appearance:none;appearance:none;text-align:left;font-size:18px}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-input[type=time]::-webkit-date-and-time-value{text-align:left}
 input::placeholder,textarea::placeholder{color:var(--sub);opacity:.75}
 input:disabled{opacity:.35}
 select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:right 17px center,right 11px center;background-size:6px 6px;background-repeat:no-repeat;padding-right:28px}
 option{background:var(--bg);color:var(--ink)}
 .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px}
-.two{display:flex;gap:16px;align-items:center}
-/* 아이폰은 빈 시각 칸을 아무 글자 없이 보여 준다. 비었을 때 안내 글을 겹쳐 보여 준다 */
-.tmw{position:relative;flex:1;display:block}
-.tmw::before{content:attr(data-ph);position:absolute;inset:0 6px 0 13px;display:flex;align-items:center;font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;pointer-events:none}
-.tmw:focus-within::before{content:none}
-.tmw:not([data-ph=""]) input:not(:focus){color:transparent}
-.tmw:not([data-ph=""]) input:not(:focus)::-webkit-calendar-picker-indicator{opacity:0}
-.tmw input:enabled{border-color:var(--ink)}
-.tmw input:disabled{opacity:1}
+/* 태어난 시각: 오전·오후와 모름은 동그라미로 고르고, 시각은 숫자로 직접 적는다 */
+.tmr{display:grid;grid-template:"a u" "t t"/1fr auto;gap:0 16px;align-items:center}
+.tmr .pick{grid-area:a;margin-left:0}.tmr .chk{grid-area:u}.tmr .tm{grid-area:t}
+.tm::placeholder{color:var(--ink);opacity:1}
+.tmr .pick:has(:disabled){opacity:.35}
+.tmr .pick:has(:disabled) span{border-color:transparent}
 /* 고르기: 종이에 동그라미를 치듯 */
 .pick{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:-14px}
 .pick label,.chk{position:relative;display:grid;place-items:center;min-height:44px;cursor:pointer}
@@ -139,7 +135,8 @@ option{background:var(--bg);color:var(--ink)}
 .hr[aria-pressed=true] b{font-weight:700}
 .hr:focus-visible{outline-offset:-5px;outline-color:var(--sub)}
 .person{container-type:inline-size}
-@container(max-width:310px){.hr i{display:none}.hr{padding-inline:6px}.row{grid-template-columns:70px 1fr;gap:8px}.two{gap:0}.two input[type=time]{font-size:16px;padding-inline:8px}.tmw::before{font-size:15px;inset-inline-start:9px}}
+@container(max-width:310px){.hr i{display:none}.hr{padding-inline:6px}.row{grid-template-columns:70px 1fr;gap:8px}.tmr{gap:0}}
+@container(min-width:470px){.tmr{grid-template:"a t u"/auto 1fr auto}}
 .go{position:relative;display:block;width:100%;min-height:60px;margin-top:26px;background:var(--ink);color:var(--bg);font:700 19px/1 var(--d)}
 .go::after{content:"";position:absolute;inset:6px;border:1px dashed;opacity:.42;pointer-events:none}
 .go2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -12198,7 +12195,9 @@ function formHtml(id, title, open, load, nick) {
     row('성별', '', pick(id + 'sex', [['1','남',false],['0','여',false]])) + // 미리 골라 두지 않는다. 그냥 지나치면 다른 사람의 풀이가 나온다
     row('생년월일', id + 'ymd', '<input type="text" id="' + id + 'ymd" class="ymd" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="19900315">' + pick(id + 'cal', [['solar','양력'],['lunar','음력'],['leap','윤달']]) + '<p class="hint read" aria-live="polite"></p>') +
     row('태어난 곳', id + 'pl', '<div class="places"><select id="' + id + 'pl" class="pl">' + PLACES.map(function(p, i){ return p.length > 2 ? '' : '<option value="' + i + '">' + p[0] + '</option>'; }).join('') + '</select><select id="' + id + 'sub" class="sub" aria-label="태어난 시·군이나 도시" hidden></select></div>') +
-    row('태어난 시각', id + 'tm', '<div class="two"><span class="tmw"><input type="time" id="' + id + 'tm" class="tm"></span><label class="chk"><input type="checkbox" id="' + id + 'unk" class="unk"><span>모름</span></label></div><p class="hint now" aria-live="polite"></p>') +
+    row('태어난 시각', id + 'tm', '<div class="tmr">' + pick(id + 'ap', [['am','오전',false],['pm','오후',false]]) + // 오전·오후도 성별처럼 미리 골라 두지 않는다
+      '<input type="text" id="' + id + 'tm" class="tm" inputmode="numeric" maxlength="9" autocomplete="off">' +
+      '<label class="chk"><input type="checkbox" id="' + id + 'unk" class="unk"><span>모름</span></label></div><p class="hint now" aria-live="polite"></p>') +
     '<details class="hours"' + (open ? ' open' : '') + '><summary>몇 시부터 몇 시까지가 무슨 시인지</summary><p class="hint cap"></p><div class="grid"></div></details></div>';
 }
 function optHtml(id) {
@@ -12231,14 +12230,42 @@ function readDate(el) { // 적은 날짜 → 입력값 또는 { error }
   if (!sd) return { error: c === 'leap' ? '그해에는 그 윤달이 없어요. 윤달이 맞는지 확인해 주세요.' : '그해 음력에 없는 날짜예요.' };
   return { inp: inp, sd: sd };
 }
+// 태어난 시각: 숫자로 이어 적으면 뒤의 두 자리를 분으로 읽는다(230은 2:30). 오전·오후는 눌러서 고른다. 0시나 13~23시로 적으면 24시간 시각으로 읽는다
+function apOf(el) { var x = $('[name=' + el.dataset.id + 'ap]:checked', el); return x ? x.value : ''; }
+function setAp(el, v, auto) { el.querySelectorAll('[name=' + el.dataset.id + 'ap]').forEach(function(x){ x.checked = x.value === v; }); el.dataset.ap = auto ? 'auto' : ''; }
+function hourMin(s) { s = s.replace(/^\D+/, ''); return s.match(/^(\d{1,2})\D+(\d*)\D*$/) || s.match(/^(\d{1,2})(\d\d)$/); }
+function readTime(el) { // → { v: 'HH:MM' } 또는 { say 안내, at 고칠 곳 }. 아무것도 안 적었으면 none
+  var x = $('.tm', el), q = hourMin(x.value), ap = apOf(el), H, half;
+  if (!x.value.trim()) return { none: true, say: '2시 30분이면 230이라고 적' + (ap ? '어 주세요.' : '고, 오전이나 오후를 골라 주세요.'), at: x };
+  if (!q || !q[2]) return { say: '분까지 적어 주세요. 2시 30분이면 230, 2시 정각이면 200이에요.', at: x };
+  H = +q[1]; half = H ? '오후' : '오전';
+  if (H > 23) return { say: '시는 1부터 12까지 적어 주세요.', at: x };
+  if (q[2].length !== 2) return { say: '분은 두 자리로 적어 주세요. 5분이면 05예요.', at: x };
+  if (+q[2] > 59) return { say: '분은 59까지예요. 다시 확인해 주세요.', at: x };
+  if (ap && (H > 12 || !H) && ap !== (H ? 'pm' : 'am')) return { say: H + '시는 ' + half + '예요. ' + half + '를 고르거나 시각을 고쳐 주세요.', at: x };
+  if (!ap && H && H < 13) return { say: '오전인지 오후인지 골라 주세요.', at: $('[name=' + el.dataset.id + 'ap]', el) };
+  return { v: pad(H > 12 || !H ? H : H % 12 + (ap === 'pm' ? 12 : 0)) + ':' + q[2] };
+}
+function putTime(el, t) { // 'HH:MM'이나 빈 글을 칸에 채운다
+  var H = +t.slice(0, 2); $('.tm', el).value = t ? (H % 12 || 12) + t.slice(2) : ''; setAp(el, t ? H < 12 ? 'am' : 'pm' : '');
+}
+function sayTime(t) { var H = +t.slice(0, 2), M = +t.slice(3); return (H === 0 ? '밤 12시' : H === 12 ? '낮 12시' : (H < 12 ? '오전 ' : '오후 ') + H % 12 + '시') + (M ? ' ' + M + '분은 ' : '는 '); }
+function typeTime(el) {
+  var x = $('.tm', el), s = x.value, d = digits(s).slice(0, 4), q;
+  // 숫자를 이어 적으면 :를 넣어 준다. 1:13 뒤에 0을 더 적으면 11:30이 된다. 다섯째 숫자는 받지 않는다. 가운데를 고치는 중이면 건드리지 않는다
+  if (x.selectionStart === s.length && d.length > 2 && /^(\d+|\d{1,2}:\d{3,})$/.test(s)) x.value = d.slice(0, -2) + ':' + d.slice(-2);
+  // 24시간으로 적으면 오전·오후가 정해진다. 시각을 고치면 자동으로 고른 것은 푼다
+  q = hourMin(x.value); q = !q || q[2].length !== 2 || q[1] > 23 ? '' : q[1] > 12 ? 'pm' : +q[1] ? '' : 'am';
+  if (el.dataset.ap === 'auto' || (q && !apOf(el))) setAp(el, q, !!q);
+}
 function optOf(k, def) { var s = $('.' + k, page('saju')); return s ? s.value : def; }
 function readPerson(el, who) {
   var pre = who ? who + ': ' : '', D = readDate(el), sx = '[name=' + el.dataset.id + 'sex]';
   if (!$(sx + ':checked', el)) return { error: pre + '성별을 골라 주세요.', focus: $(sx, el) };
   if (D.error) return { error: pre + D.error, focus: $('.ymd', el) };
-  var unk = $('.unk', el).checked, t = $('.tm', el).value, inp = D.inp;
-  if (!unk && !t) return { error: pre + "태어난 시각을 적거나 시간표에서 골라 주세요. 모르면 '모름'을 누르세요.", focus: $('.tm', el) };
-  inp.hh = unk ? 0 : +t.slice(0, 2); inp.mi = unk ? 0 : +t.slice(3, 5); inp.unknown = unk;
+  var unk = $('.unk', el).checked, t = readTime(el), inp = D.inp;
+  if (!unk && !t.v) return { error: pre + (t.none ? "태어난 시각을 적어 주세요. 시만 알면 아래 시간표에서 고르고, 모르면 '모름'을 누르세요." : t.say), focus: t.at };
+  inp.hh = unk ? 0 : +t.v.slice(0, 2); inp.mi = unk ? 0 : +t.v.slice(3); inp.unknown = unk;
   inp.place = placeOf(el); inp.sex = +$(sx + ':checked', el).value;
   if (inp.place === ABROAD) return { error: pre + '태어난 도시를 골라 주세요. 목록에 없으면 같은 나라에서 가장 가까운 도시를 고르세요.', focus: $('.sub', el) };
   if (PLACES[inp.place][3] && (D.sd.y < 1920 || D.sd.y > 2030)) return { error: pre + '해외 출생은 1920년부터 2030년까지 볼 수 있어요.', focus: $('.ymd', el) };
@@ -12248,27 +12275,27 @@ function readPerson(el, who) {
 function copyPerson(from, to) {
   if (from === to) return;
   ['.nm', '.ymd', '.tm', '.pl'].forEach(function(k){ $(k, to).value = $(k, from).value; });
-  fillSub(to); $('.sub', to).value = $('.sub', from).value; to.dataset.run = from.dataset.run || '';
+  fillSub(to); $('.sub', to).value = $('.sub', from).value; to.dataset.run = from.dataset.run || ''; to.dataset.ap = from.dataset.ap || '';
   $('.unk', to).checked = $('.unk', from).checked;
-  ['cal', 'sex'].forEach(function(n){ var v = $('[name=' + from.dataset.id + n + ']:checked', from); to.querySelectorAll('[name=' + to.dataset.id + n + ']').forEach(function(x){ x.checked = !!v && x.value === v.value; }); });
+  ['cal', 'sex', 'ap'].forEach(function(n){ var v = $('[name=' + from.dataset.id + n + ']:checked', from); to.querySelectorAll('[name=' + to.dataset.id + n + ']').forEach(function(x){ x.checked = !!v && x.value === v.value; }); });
   refresh(to);
 }
 // 적은 날짜를 읽어 주고, 그날 그곳의 시간표를 그린다
 function refresh(el) {
-  var D = readDate(el), tm = $('.tm', el), unk = $('.unk', el).checked, pl = placeOf(el), tz = PLACES[pl][3], nowhere = pl === ABROAD, runs = nowhere ? [] : hourRuns(D.sd || { y: 2000, m: 1, d: 1 }, pl, optOf('corr', 'place'));
+  var D = readDate(el), unk = $('.unk', el).checked, pl = placeOf(el), tz = PLACES[pl][3], nowhere = pl === ABROAD, runs = nowhere ? [] : hourRuns(D.sd || { y: 2000, m: 1, d: 1 }, pl, optOf('corr', 'place'));
   var c = $('[name=' + el.dataset.id + 'cal]:checked', el).value, full = digits($('.ymd', el).value).length === 8;
   $('.read', el).textContent = D.error ? (full ? D.error : '') : D.inp.y + '년 ' + D.inp.m + '월 ' + D.inp.d + '일' + (c === 'solar' ? '' : ', 양력으로 ' + D.sd.y + '년 ' + D.sd.m + '월 ' + D.sd.d + '일');
-  tm.disabled = unk; if (unk) { tm.value = ''; el.dataset.run = ''; }
+  el.querySelectorAll('.tm,[name=' + el.dataset.id + 'ap]').forEach(function(x){ x.disabled = unk; }); if (unk) { putTime(el, ''); el.dataset.run = ''; }
   // 시(時)만 고른 경우: 날짜나 지역이 바뀌면 그 시의 가운데 시각을 다시 잡는다
-  if (el.dataset.run) { var k = runs.filter(function(x){ return x.key === el.dataset.run; })[0], gone = !k; if (k) tm.value = hm(Math.floor((k.from + k.to) / 2)); else { el.dataset.run = ''; tm.value = ''; } }
-  var v = tm.value, m = v ? +v.slice(0, 2) * 60 + +v.slice(3, 5) : -1, cur = v ? runAt(runs, m) : null, txt = '';
+  if (el.dataset.run) { var k = runs.filter(function(x){ return x.key === el.dataset.run; })[0], gone = !k; putTime(el, k ? hm(Math.floor((k.from + k.to) / 2)) : ''); if (!k) el.dataset.run = ''; }
+  var t = readTime(el), v = t.v || '', m = v ? +v.slice(0, 2) * 60 + +v.slice(3, 5) : -1, cur = v ? runAt(runs, m) : null, txt = unk ? '시각 없이 여섯 글자로 볼게요.' : t.say || '';
   if (cur) {
     var i = runs.indexOf(cur), a = m - cur.from + 1, b = cur.to - m + 1, nb = a <= b ? runs[i - 1] : runs[i + 1], gap = Math.min(a, b);
-    txt = runName(cur) + (el.dataset.run ? '로 볼게요. 정확한 시각을 알면 적어 주세요.' : nb && gap <= EDGE ? '예요. ' + gap + '분만 ' + (a <= b ? '일러도 ' : '늦어도 ') + runName(nb) + '가 되니 시각을 확인해 주세요.' : '예요.');
+    txt = el.dataset.run ? runName(cur) + '로 볼게요. 정확한 시각을 알면 적어 주세요.' : sayTime(v) + runName(cur) + '예요.' + (m < 60 ? ' ' + (D.error ? '적은 날짜가' : D.inp.m + '월 ' + D.inp.d + '일이') + ' 막 시작된 때로 볼게요.' : '') + (nb && gap <= EDGE ? ' ' + gap + '분만 ' + (a <= b ? '일러도 ' : '늦어도 ') + runName(nb) + '가 되니 시각을 확인해 주세요.' : '');
   }
   if (gone) txt = nowhere ? '' : '이 날짜에는 고르신 시가 없어요. 시간표에서 다시 골라 주세요.';
   $('.now', el).textContent = txt;
-  $('.tmw', el).dataset.ph = tm.value ? '' : unk ? '시각 모름으로 볼게요' : '눌러서 시각 고르기';
+  $('.tm', el).placeholder = unk ? '시각 모름' : '직접 입력하세요';
   var noon = D.sd && !nowhere ? wallToUtc(Date.UTC(D.sd.y, D.sd.m - 1, D.sd.d, 12), tz) : null;
   $('.cap', el).textContent = nowhere ? '태어난 도시를 고르면 그곳의 시간표가 나와요.' : PLACES[pl][0] + '에서 ' + (D.sd ? '그날 시계로 본 시각이에요.' : '태어났을 때의 시각이에요.') + (noon && isDstAt(noon.utc, noon.off, tz) ? ' 서머타임이 있던 날이라 한 시간씩 늦어요.' : noon && !tz && noon.off === 510 ? ' 표준시가 30분 늦던 때예요.' : '') + ' 시만 알면 눌러서 고르세요.';
   $('.grid', el).innerHTML = runs.map(function(x){
@@ -12278,7 +12305,8 @@ function refresh(el) {
 document.addEventListener('input', function(e){
   var h = e.target.closest('.home form'), p = e.target.closest('.person'); if (h && $('.err', h)) $('.err', h).textContent = ''; if (!p) return;
   if (e.target.classList.contains('nm')) return;
-  if (e.target.classList.contains('tm')) p.dataset.run = '';
+  if (e.target.classList.contains('tm')) { p.dataset.run = ''; typeTime(p); }
+  if (e.target.name === p.dataset.id + 'ap') p.dataset.run = p.dataset.ap = '';
   refresh(p);
 });
 document.addEventListener('change', function(e){
@@ -12340,7 +12368,7 @@ function fillPerson(el, s) {
   $('[name=' + id + 'cal][value=' + (i.cal === 'solar' ? 'solar' : i.leap ? 'leap' : 'lunar') + ']', el).checked = true; $('[name=' + id + 'sex][value="' + i.sex + '"]', el).checked = true;
   $('.pl', el).value = PLACES[p].length > 2 ? PLACES[p][2] : p; fillSub(el); if (PLACES[p].length > 2) $('.sub', el).value = p;
   var f = page('saju'); $('.jasi', f).value = i.jasi; $('.corr', f).value = i.corr;
-  $('.unk', el).checked = i.unknown; $('.tm', el).value = i.unknown ? '' : pad(i.hh) + ':' + pad(i.mi); el.dataset.run = s.run; refresh(el);
+  $('.unk', el).checked = i.unknown; putTime(el, i.unknown ? '' : pad(i.hh) + ':' + pad(i.mi)); el.dataset.run = s.run; refresh(el);
 }
 
 // ---------- 여럿의 궁합 ----------
