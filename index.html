@@ -64,7 +64,7 @@ h1{font:700 clamp(33px,9.4vw,46px)/1.24 var(--d);letter-spacing:-.035em;margin:3
 @media(prefers-reduced-motion:no-preference){.sew .pc{animation:sew .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n)*75ms)}@keyframes sew{from{opacity:0;transform:scale(.93)}}}
 .s{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin:0 .22em 0 .05em;font:600 .95em/1 var(--h);vertical-align:baseline}
 .sk{grid-auto-flow:column;gap:.18em;width:auto;padding:0 .34em}.s.sk small{display:inline;margin:0;color:inherit;font:400 .86em/1 "Gowun Batang",serif}
-.nb{white-space:nowrap}
+.nb,n-b{white-space:nowrap}
 .gz{display:inline-flex;flex:none}.gz .s{margin:0}
 /* 첫 화면 */
 .hero .cap{margin-top:14px}
@@ -287,7 +287,7 @@ dt{font-weight:700}
 .mbars::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ink)}
 .mbars i{position:relative;height:50%;font-style:normal}
 .mbars i b{position:absolute;left:12%;right:12%;background-color:currentColor;background-image:var(--weave)}
-.mlab{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font-size:13px;color:var(--sub)}
+.mlab{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font-size:min(13px,3.4vw);white-space:nowrap;color:var(--sub)}
 .y27{display:flex}
 .y27 .pat{width:50%;height:auto;aspect-ratio:1.5/1;font-size:min(20vw,84px)}
 /* 궁합 */
@@ -10534,6 +10534,25 @@ function gzKo(gz) { return GAN_KR[gz.charAt(0)] + ZHI_KR[gz.charAt(1)]; }
 function gzRead(gz) { return gz + '(' + gzKo(gz) + ')'; }
 // 본문 글: 조사를 고르고, 한자는 '수(水)'처럼 한글을 앞에 둔다. 한자와 조사가 다른 줄로 갈라지지 않게 묶는다
 function T(t) { return esc(josa(t)).replace(/([\u4E00-\u9FFF]{1,2})\(([가-힣]{1,2})\)([가-힣]*)/g, '<span class="nb">$2($1)$3</span>'); }
+// 사파리는 '기운(지장간)과'를 괄호 뒤에서, '10월'을 숫자 뒤에서 끊는다. 부호나 숫자가 든 짧은 낱말을 묶어 띄어 쓴 곳에서만 줄이 바뀌게 한다
+function tidy(root) {
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [], n, p;
+  while (n = w.nextNode()) if (/[^\s가-힣]/.test(n.data) && !(p = n.parentElement).closest('n-b,.nb,.cloth,svg,select,textarea,script,style')) {
+    var c = getComputedStyle(p), d = c, b = p; if (c.whiteSpace === 'nowrap' || /flex|grid/.test(c.display)) continue;
+    while (d.display === 'inline' && b.parentElement) { b = b.parentElement; d = getComputedStyle(b); }
+    var room = b.clientWidth - parseFloat(d.paddingLeft) - parseFloat(d.paddingRight); // 그 칸보다 넓은 낱말은 묶지 않는다. 접힌 칸은 너비를 알 수 없어 짧은 것만
+    L.push([n, parseFloat(c.fontSize), room > 0 ? Math.min(200, room * .96) : 130]);
+  }
+  L.forEach(function(x){
+    var f = document.createDocumentFragment(), hit = false;
+    x[0].data.split(/(\s+)/).forEach(function(t){
+      var len = 0; t.split('').forEach(function(k){ len += k > '\u2e7f' ? 1 : .56; });
+      if (t.length > 1 && /[^\s가-힣]./.test(t) && len * x[1] < x[2]) { var s = document.createElement('n-b'); s.textContent = t; f.appendChild(s); hit = true; }
+      else if (t) f.appendChild(document.createTextNode(t));
+    });
+    if (hit) x[0].parentNode.replaceChild(f, x[0]);
+  });
+}
 function P(t, cls) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + T(t) + '</p>'; }
 // 근거: 글 속의 한자를 조각으로 바꿔 어느 글자를 보고 한 말인지 바로 보이게 한다
 function inkHan(s) { return s.replace(/([甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥木火土金水])(?:\(([가-힣])\))?/g, function(m, c, k){ return sw(c, k); }); }
@@ -11125,7 +11144,7 @@ function drawShare(box) {
     if (state.url) URL.revokeObjectURL(state.url);
     state.url = URL.createObjectURL(b); state.file = typeof File === 'function' ? new File([b], 'yeodeol-geulja.png', { type: 'image/png' }) : null;
     var can = false; try { can = !!(state.file && navigator.canShare && navigator.canShare({ files: [state.file] })); } catch (e) {}
-    $('.shv', box).innerHTML = '<img class="shot" alt="조각보 그림" src="' + state.url + '"><div class="go2">' + (can ? '<button type="button" data-act="send">보내기</button>' : '') + '<a href="' + state.url + '" download="yeodeol-geulja.png">내려받기</a></div>';
+    $('.shv', box).innerHTML = '<img class="shot" alt="조각보 그림" src="' + state.url + '"><div class="go2">' + (can ? '<button type="button" data-act="send">보내기</button>' : '') + '<a href="' + state.url + '" download="yeodeol-geulja.png">내려받기</a></div>' + (window.matchMedia('(pointer:coarse)').matches ? '<p class="hint aft">단추가 안 되면 그림을 길게 눌러 저장하세요.</p>' : '');
   }).catch(function(){ if (no === state.shot) $('.shv', box).innerHTML = '<p class="err">이 브라우저에서는 그림을 만들지 못했어요. 화면을 캡처해 주세요.</p>'; });
 }
 document.addEventListener('change', function(e){ if (e.target.name === 'lt') drawShare(e.target.closest('.sh')); });
@@ -11196,6 +11215,9 @@ loadSaved(); drawSaved(); drawNow(); drawDayCard(); $('#why').innerHTML = whyHtm
 document.querySelectorAll('.person').forEach(refresh);
 setInterval(function(){ if (!document.hidden && !page('saju').hidden && !$('.home', page('saju')).hidden) drawNow(); }, 5000);
 window.addEventListener('hashchange', route); route();
+// 화면이 바뀔 때마다 줄이 끊기는 곳을 다듬는다
+var tidyOb = new MutationObserver(function(L){ L.map(function(m){ return m.target; }).filter(function(t, i, A){ return A.indexOf(t) === i; }).forEach(tidy); tidyOb.takeRecords(); });
+tidy(document.body); tidyOb.observe(document.body, { childList: true, subtree: true });
 
 </script>
 <!--
